@@ -36,6 +36,7 @@ public class SocketEventHandler {
 
         server.addEventListener("new_client_request", NewClientRequestDTO.class, (client, data, ackSender) -> {
 
+            System.out.println("ID CLIENT REQUEST: " + data.getIdClientRequest());
             NewClientRequestDTO newClientRequestDTO = new NewClientRequestDTO();
             newClientRequestDTO.setIdClientRequest(data.getIdClientRequest());
             newClientRequestDTO.setIdSocket(client.getSessionId().toString());
