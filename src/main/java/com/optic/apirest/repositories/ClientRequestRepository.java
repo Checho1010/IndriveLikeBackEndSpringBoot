@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.optic.apirest.config.APIConfig;
+import com.optic.apirest.dto.client_request.AssignDriverRequestDTO;
 import com.optic.apirest.dto.client_request.NearbyClientRequestResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -252,4 +253,22 @@ public class ClientRequestRepository {
         }
         return data;
     }
+
+    public boolean updateDriverAssigned(AssignDriverRequestDTO request) {
+        String sql = """
+            UPDATE 
+                client_requests
+            SET
+                id_driver_assigned = ?,
+                status = 'ACCEPTED',
+                updated_at = NOW(),
+                fare_assigned = ?
+            WHERE
+                id = ?
+        """;
+
+        int rowsAffected = jdbcTemplate.update(sql, request.getIdDriverAssigned(), request.getFareAssigned(), request.getId());
+        return rowsAffected > 0;
+    }
+
 }

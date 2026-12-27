@@ -1,5 +1,6 @@
 package com.optic.apirest.controllers;
 
+import com.optic.apirest.dto.client_request.AssignDriverRequestDTO;
 import com.optic.apirest.dto.client_request.ClientRequestDTO;
 import com.optic.apirest.dto.client_request.DistanceMatrixResponse;
 import com.optic.apirest.dto.client_request.NearbyClientRequestResponse;
@@ -66,6 +67,19 @@ public class ClientRequestController {
         try {
             Long id = clientRequestService.create(request);
             return ResponseEntity.status(HttpStatus.CREATED).body(id);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                    "message", e.getMessage(),
+                    "statusCode", HttpStatus.BAD_REQUEST.value()
+            ));
+        }
+    }
+
+    @PutMapping(value = "/updateDriverAssigned")
+    public ResponseEntity<?> updateDriverAssigned (@RequestBody AssignDriverRequestDTO request) {
+        try {
+            boolean response = clientRequestService.updateDriverAssigned(request);
+            return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
                     "message", e.getMessage(),

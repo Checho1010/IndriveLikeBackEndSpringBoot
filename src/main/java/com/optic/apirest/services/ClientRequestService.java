@@ -1,6 +1,7 @@
 package com.optic.apirest.services;
 
 
+import com.optic.apirest.dto.client_request.AssignDriverRequestDTO;
 import com.optic.apirest.dto.client_request.ClientRequestDTO;
 import com.optic.apirest.dto.client_request.DistanceMatrixResponse;
 import com.optic.apirest.dto.client_request.NearbyClientRequestResponse;
@@ -136,5 +137,9 @@ public class ClientRequestService {
 
     public List<NearbyClientRequestResponse> findNearbyClientRequest(double driverLat, double driverLng) {
         return clientRequestRepository.findNearbyClientRequest(driverLat, driverLng);
+    }
+
+    public boolean updateDriverAssigned(AssignDriverRequestDTO request) {
+        return clientRequestRepository.updateDriverAssigned(request);
     }
 }
